@@ -46,6 +46,17 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         mavenLocal()
+        // 仓库内置的离线依赖镜像：fan.miuix 与 hyperceiler-expansion 发布在
+        // GitHub Packages，Fork 构建时没有该仓库的 GIT_TOKEN，会直接 401。
+        // 这里预置同一版本产物，无凭据也能解析，Fork 无需再配置 Secrets。
+        maven {
+            url = uri(rootDir.resolve("gradle/maven-local"))
+            metadataSources {
+                gradleMetadata()
+                mavenPom()
+                artifact()
+            }
+        }
         maven("https://maven.pkg.github.com/ReChronoRain/HyperCeiler") {
             // Keep the repository available for cached dependencies without credentials.
             val gpr = loadGprCredentials()

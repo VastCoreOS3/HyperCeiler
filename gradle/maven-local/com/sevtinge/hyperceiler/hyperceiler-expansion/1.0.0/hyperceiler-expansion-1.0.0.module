@@ -1,0 +1,121 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.sevtinge.hyperceiler",
+    "module": "hyperceiler-expansion",
+    "version": "1.0.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.12"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "hyperceiler-expansion-1.0.0.aar",
+          "url": "hyperceiler-expansion-1.0.0.aar",
+          "size": 13568,
+          "sha512": "1fc8bb92315daba9fc0bd90dd0f8fdcdd7ddf24effa83a3b2b185b45355d78801f7634fc4a4193f7c12267498e4d2dd83873e7f04ac3ff384560d0266996809d",
+          "sha256": "6f5d8969a9f29077bb403495f6463625f4fda3c52ae36a800bf18490dc3502c9",
+          "sha1": "01c6337dc1a7347a9d49759fc11e3ae77dec0ff9",
+          "md5": "945453671b9c55a88caf946fd7e09b06"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.lsposed.lsparanoid",
+          "module": "core",
+          "version": {
+            "requires": "0.6.0"
+          }
+        },
+        {
+          "group": "commons-codec",
+          "module": "commons-codec",
+          "version": {
+            "requires": "1.18.0"
+          }
+        },
+        {
+          "group": "org.apache.commons",
+          "module": "commons-compress",
+          "version": {
+            "requires": "1.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "hyperceiler-expansion-1.0.0.aar",
+          "url": "hyperceiler-expansion-1.0.0.aar",
+          "size": 13568,
+          "sha512": "1fc8bb92315daba9fc0bd90dd0f8fdcdd7ddf24effa83a3b2b185b45355d78801f7634fc4a4193f7c12267498e4d2dd83873e7f04ac3ff384560d0266996809d",
+          "sha256": "6f5d8969a9f29077bb403495f6463625f4fda3c52ae36a800bf18490dc3502c9",
+          "sha1": "01c6337dc1a7347a9d49759fc11e3ae77dec0ff9",
+          "md5": "945453671b9c55a88caf946fd7e09b06"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "hyperceiler-expansion-1.0.0-sources.jar",
+          "url": "hyperceiler-expansion-1.0.0-sources.jar",
+          "size": 6989,
+          "sha512": "e791d884a258fb3265ae8c457b42195b022722482f042feca2077919b4c83962483b997c969c91a8d75d53324979efe20c43453010bfc321082d9c12e795290f",
+          "sha256": "b8532e0d63886e1143640fc62e497549158e34ac374690c2d619fea1b870f9a0",
+          "sha1": "1fd93e8f5ba69139650410ddadaaf00624e8ca5c",
+          "md5": "302204f4be155f144e827351cc88351a"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "hyperceiler-expansion-1.0.0-javadoc.jar",
+          "url": "hyperceiler-expansion-1.0.0-javadoc.jar",
+          "size": 293948,
+          "sha512": "f142ada6733a3cc71878bf4e087ecb2a9ecb70aac5cbe1c8a85367a8fdd4c8f2dd4f340eb4be0357911ea39516bb5e2d77e688853e6347c609cc4561a1a15a01",
+          "sha256": "3f6f4d4dd2b52bbd82b9c510aef18050da3da1021366891dbd6224f041ec0f5b",
+          "sha1": "55c8d9951355ca1f603366c39f07c4101944e08b",
+          "md5": "7e8d04bd86dfab82d5906379c81254c8"
+        }
+      ]
+    }
+  ]
+}

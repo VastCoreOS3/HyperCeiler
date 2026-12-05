@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <!-- This module was also published with a richer model, Gradle metadata,  -->
+  <!-- which should be used instead. Do not delete the following line which  -->
+  <!-- is to indicate to Gradle or any Gradle module metadata file consumer  -->
+  <!-- that they should prefer consuming it instead. -->
+  <!-- do_not_remove: published-with-gradle-metadata -->
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.sevtinge.hyperceiler</groupId>
+  <artifactId>hyperceiler-expansion</artifactId>
+  <version>1.0.0</version>
+  <packaging>aar</packaging>
+  <name>HyperCeiler_Expansion</name>
+  <description>HyperCeiler_Expansion</description>
+  <url>https://github.com/ReChronoRain/HyperCeiler_Expansion</url>
+  <developers>
+    <developer>
+      <name>ReChronoRain</name>
+      <url>https://github.com/ReChronoRain</url>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git@github.com:ReChronoRain/HyperCeiler_Expansion.git</connection>
+    <url>https://github.com/ReChronoRain/HyperCeiler_Expansion</url>
+  </scm>
+  <dependencies>
+    <dependency>
+      <groupId>org.lsposed.lsparanoid</groupId>
+      <artifactId>core</artifactId>
+      <version>0.6.0</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>commons-codec</groupId>
+      <artifactId>commons-codec</artifactId>
+      <version>1.18.0</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-compress</artifactId>
+      <version>1.21</version>
+      <scope>runtime</scope>
+    </dependency>
+  </dependencies>
+</project>
