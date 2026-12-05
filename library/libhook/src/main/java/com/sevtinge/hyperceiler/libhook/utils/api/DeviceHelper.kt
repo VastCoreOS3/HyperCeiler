@@ -397,14 +397,15 @@ object DeviceHelper {
             }
         }
 
+        /**
+         * 是否在适配版本列表内。
+         *
+         * 已去除系统版本检测：任何 Android / HyperOS 版本都视为“已列出”，
+         * 首页不再弹出“系统版本不受支持”并在倒计时后杀进程。
+         */
         @JvmStatic
         fun isVersionListed(): Boolean {
-            val currentAndroid = androidSDK
-            val currentSmall = getSmallVersion()
-
-            return versionList.any { info ->
-                info.androidVersion == currentAndroid && info.matchesSmallVersion(currentSmall)
-            }
+            return true
         }
 
         @JvmStatic
