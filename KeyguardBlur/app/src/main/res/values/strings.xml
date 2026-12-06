@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">锁屏按钮模糊</string>
+    <string name="settings_desc">给锁屏底部的两个快捷按钮（负一屏/钱包、相机）加上背景模糊，支持自定义背景颜色与半径。修改后需要重启「系统界面」进程才会生效。</string>
+    <string name="item_enabled">启用模块</string>
+    <string name="item_blur">锁屏按钮背景模糊</string>
+    <string name="item_hyper_blur">使用高级材质</string>
+    <string name="section_color">背景颜色</string>
+    <string name="section_radius">背景半径</string>
+    <string name="radius_value">%1$d dp</string>
+    <string name="usage_desc">使用步骤：LSPosed → 模块 → 勾选「系统界面」(com.android.systemui) → 启用模块 → 重启手机，或在 LSPosed 里重启系统界面进程。若锁屏按钮没变模糊，先确认使用的是默认主题。</string>
+</resources>
