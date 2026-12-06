@@ -1,0 +1,43 @@
+name: DataDisplay Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [datadisplay-module]
+    paths:
+      - "DataDisplay/**"
+      - ".github/workflows/datadisplay.yml"
+
+jobs:
+  build:
+    runs-on: macos-latest
+    name: Build Module APK
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: DataDisplay
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Build
+        shell: bash
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DataDisplay-debug
+          path: DataDisplay/app/build/outputs/apk/debug/*.apk

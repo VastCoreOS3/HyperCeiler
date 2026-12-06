@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">数据显示增强</string>
+    <string name="settings_desc">在控制中心的亮度条、音量条上方以内联方式显示百分比数值。修改后需要重启「系统界面」进程才会生效。</string>
+    <string name="item_enabled">启用模块</string>
+    <string name="item_brightness">显示亮度值</string>
+    <string name="item_volume">显示音量值</string>
+    <string name="usage_desc">使用步骤：LSPosed → 模块 → 勾选「系统界面」(com.android.systemui) → 启用模块 → 重启手机，或在 LSPosed 里重启系统界面进程。</string>
+</resources>
