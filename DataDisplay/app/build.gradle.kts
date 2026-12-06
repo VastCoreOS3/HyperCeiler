@@ -31,12 +31,24 @@ android {
         }
     }
 
+    signingConfigs {
+        // 固定签名，保证后续版本可以直接覆盖安装；密钥随仓库一起保存（仅本模块使用）
+        create("module") {
+            storeFile = rootProject.file("keystore/datadisplay.jks")
+            storePassword = "datadisplay123"
+            keyAlias = "datadisplay"
+            keyPassword = "datadisplay123"
+        }
+    }
+
     buildTypes {
         debug {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("module")
         }
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("module")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

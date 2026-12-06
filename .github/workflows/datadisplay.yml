@@ -34,10 +34,10 @@ jobs:
         shell: bash
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace --no-daemon
+          ./gradlew assembleRelease --stacktrace --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: DataDisplay-debug
-          path: DataDisplay/app/build/outputs/apk/debug/*.apk
+          name: DataDisplay-release
+          path: DataDisplay/app/build/outputs/apk/release/*.apk
