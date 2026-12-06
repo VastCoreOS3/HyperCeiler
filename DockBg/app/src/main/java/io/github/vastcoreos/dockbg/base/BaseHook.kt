@@ -1,6 +1,10 @@
 package io.github.vastcoreos.dockbg.base
 
 import android.net.Uri
+import io.github.libxposed.api.XposedInterface
+import io.github.lingqiqi5211.ezhooktool.xposed.java.Deoptimizers
+import io.github.lingqiqi5211.ezhooktool.xposed.java.EzXposed
+import io.github.lingqiqi5211.ezhooktool.xposed.java.Hooks
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
@@ -30,4 +34,14 @@ open class BaseHook {
         cleanups.forEach { runCatching { it.run() } }
         cleanups.clear()
     }
+
+    /** 直接接管原方法（走 libxposed 的 Hooker 链，保留原始参数语义）。 */
+    @JvmStatic
+    fun chain(method: java.lang.reflect.Method, hooker: XposedInterface.Hooker): XposedInterface.HookHandle =
+        Hooks.intercept(method, hooker)
+
+    /** 让 ART 丢掉对某个方法的 AOT 内联，否则 hook 可能不生效。 */
+    @JvmStatic
+    fun deoptimize(method: java.lang.reflect.Method): Boolean =
+        runCatching { Deoptimizers.deoptimize(method) }.getOrDefault(false)
 }
