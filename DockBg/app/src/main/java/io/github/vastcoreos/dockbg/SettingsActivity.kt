@@ -2,6 +2,7 @@ package io.github.vastcoreos.dockbg
 
 import android.app.Activity
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
@@ -16,6 +17,16 @@ import io.github.vastcoreos.dockbg.util.Prefs
  * 极简设置页，只用系统控件；写入 config.xml，供 system_server / SystemUI / 桌面三个进程读取。
  */
 class SettingsActivity : Activity() {
+
+    /** 通知 system_server / SystemUI 侧立刻重读，避免改完要重启桌面才生效 */
+    private fun notifyDock() {
+        runCatching {
+            contentResolver.notifyChange(
+                Uri.parse("content://io.github.vastcoreos.dockbg.provider.sharedprefs/pref"), null)
+            contentResolver.notifyChange(
+                Uri.parse("content://io.github.vastcoreos.dockbg.provider.sharedprefs/dock_geometry"), null)
+        }
+    }
 
     private val sp by lazy { getSharedPreferences(Prefs.GROUP, MODE_PRIVATE) }
     private val density by lazy { resources.displayMetrics.density }
@@ -95,7 +106,10 @@ class SettingsActivity : Activity() {
             textSize = 16f
             isChecked = sp.getBoolean(key, default)
             setPadding(0, dp(10), 0, dp(10))
-            setOnCheckedChangeListener { _, checked -> sp.edit().putBoolean(key, checked).apply() }
+            setOnCheckedChangeListener { _, checked ->
+                sp.edit().putBoolean(key, checked).apply()
+                notifyDock()
+            }
         }
         parent.addView(view, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
     }
@@ -136,6 +150,7 @@ class SettingsActivity : Activity() {
                 setPadding(dp(14), dp(7), dp(14), dp(7))
                 setOnClickListener {
                     sp.edit().putString(key, value).apply()
+                    notifyDock()
                     refresh()
                 }
             }
@@ -184,6 +199,7 @@ class SettingsActivity : Activity() {
 
             override fun onStopTrackingTouch(bar: SeekBar?) {
                 sp.edit().putInt(key, (bar?.progress ?: 0) + min).apply()
+                notifyDock()
             }
         })
 
