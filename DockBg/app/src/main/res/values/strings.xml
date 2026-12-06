@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dock 栏背景</string>
+    <string name="settings_desc">给桌面 Dock 栏加毛玻璃背景板，可调高度、水平/底部边距与圆角，并带解锁入场动画。修改后需要重启桌面与系统界面进程。</string>
+    <string name="item_enabled">启用模块</string>
+    <string name="item_bg_enable">添加 Dock 栏背景</string>
+    <string name="item_bg_style">Dock 栏背景样式</string>
+    <string name="style_system">系统材质</string>
+    <string name="style_glass">高级材质</string>
+    <string name="item_height">高度</string>
+    <string name="item_margin_h">水平边距</string>
+    <string name="item_margin_b">底部边距</string>
+    <string name="item_radius">圆角</string>
+    <string name="item_unlock_style">Dock 栏解锁入场动画</string>
+    <string name="anim_daybreak">上浮轻落</string>
+    <string name="anim_depth_flip">3D 翻折</string>
+    <string name="anim_orbit">环绕收拢</string>
+    <string name="anim_ripple">涟漪</string>
+    <string name="anim_capsule">胶囊聚拢</string>
+    <string name="item_all_app">兼容抽屉模式</string>
+    <string name="item_icon_title">显示应用标题</string>
+    <string name="value_dp">%1$d dp</string>
+    <string name="usage_desc">使用步骤：LSPosed → 模块 → 启用本模块，作用域勾选「系统框架」(system)、「系统界面」(com.android.systemui)、「系统桌面」(com.miui.home) → 重启手机。改参数后可只重启桌面观察效果。</string>
+</resources>

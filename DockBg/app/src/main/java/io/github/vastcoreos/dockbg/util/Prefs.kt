@@ -1,0 +1,58 @@
+package io.github.vastcoreos.dockbg.util
+
+import android.content.Context
+import android.content.SharedPreferences
+
+/**
+ * 配置读写。system_server / SystemUI / 桌面进程都通过 getRemotePreferences("config") 拿同一份
+ * config.xml，因此参数一改，三个进程看到的是同一套值。
+ */
+object Prefs {
+
+    const val GROUP = "config"
+
+    const val KEY_ENABLED = "enabled"
+    const val KEY_BG_ENABLE = "home_dock_bg_custom_enable"
+    const val KEY_BG_STYLE = "home_dock_add_blur"
+    const val KEY_BG_COLOR = "home_dock_bg_color"
+    const val KEY_HEIGHT = "home_dock_bg_height"
+    const val KEY_MARGIN_H = "home_dock_bg_margin_horizontal"
+    const val KEY_MARGIN_B = "home_dock_bg_margin_bottom"
+    const val KEY_RADIUS = "home_dock_bg_radius"
+    const val KEY_UNLOCK_STYLE = "home_dock_unlock_style"
+    const val KEY_ICON_TITLE = "home_dock_icon_title"
+    const val KEY_ALL_APP = "home_dock_bg_all_app"
+    const val KEY_HOME_MODE = "home_other_home_mode"
+
+    const val DEFAULT_HEIGHT = 150
+    const val DEFAULT_MARGIN_H = 25
+    const val DEFAULT_MARGIN_B = 15
+    const val DEFAULT_RADIUS = 30
+    const val DEFAULT_STYLE = 1
+    const val DEFAULT_UNLOCK_STYLE = "daybreak"
+
+    @Volatile
+    private var prefs: SharedPreferences? = null
+
+    fun attach(sp: SharedPreferences?) {
+        prefs = sp
+    }
+
+    fun attach(context: Context) {
+        prefs = context.getSharedPreferences(GROUP, Context.MODE_PRIVATE)
+    }
+
+    fun getSharedPreferences(): SharedPreferences? = prefs
+
+    fun getBoolean(key: String, def: Boolean = false): Boolean =
+        runCatching { prefs?.getBoolean(key, def) ?: def }.getOrDefault(def)
+
+    fun getInt(key: String, def: Int): Int =
+        runCatching { prefs?.getInt(key, def) ?: def }.getOrDefault(def)
+
+    fun getString(key: String, def: String): String =
+        runCatching { prefs?.getString(key, def) ?: def }.getOrDefault(def)
+
+    fun getStringAsInt(key: String, def: Int): Int =
+        runCatching { prefs?.getString(key, null)?.toIntOrNull() ?: def }.getOrDefault(def)
+}
