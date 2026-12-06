@@ -1,8 +1,6 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
+    // AGP 9 内置 Kotlin 支持，不能再额外应用 org.jetbrains.kotlin.android
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 android {
@@ -44,12 +42,6 @@ android {
                 "proguard-rules.pro"
             )
         }
-    }
-}
-
-kotlin {
-    compilerOptions {
-        jvmTarget = JvmTarget.JVM_17
     }
 }
 
