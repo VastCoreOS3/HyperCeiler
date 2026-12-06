@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 package io.github.vastcoreos.dockbg.rules;
 
+import io.github.vastcoreos.dockbg.util.PrefsBridge;
+
 import android.content.ContentResolver;
 import android.database.ContentObserver;
 import android.net.Uri;

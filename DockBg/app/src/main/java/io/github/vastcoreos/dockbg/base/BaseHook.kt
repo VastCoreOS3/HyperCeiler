@@ -35,6 +35,18 @@ open class BaseHook {
     }
 
     companion object {
+        private val runtimeState = java.util.concurrent.ConcurrentHashMap<String, Any>()
+
+        @JvmStatic
+        fun putHotReloadRuntimeState(key: String, value: Any) {
+            runtimeState[key] = value
+        }
+
+        @Suppress("UNCHECKED_CAST")
+        @JvmStatic
+        fun <T> getHotReloadRuntimeState(key: String, type: Class<T>): T? =
+            runtimeState[key]?.takeIf { type.isInstance(it) } as? T
+
         /** 直接接管原方法（走 libxposed 的 Hooker 链，保留原始参数语义）。 */
         @JvmStatic
         fun chain(method: java.lang.reflect.Method, hooker: XposedInterface.Hooker): XposedInterface.HookHandle =
