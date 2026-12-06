@@ -37,56 +37,69 @@ object Prefs {
     /** 与 HyperCeiler 的 hook cache 等价：进程内覆盖层，优先级高于远端快照 */
     private val hookCache = java.util.concurrent.ConcurrentHashMap<String, Any>()
 
+    @JvmStatic
     fun putHookCache(key: String, value: Any) {
         hookCache[key] = value
     }
 
+    @JvmStatic
     fun removeHookCache(key: String) {
         hookCache.remove(key)
     }
 
+    @JvmStatic
     fun attach(sp: SharedPreferences?) {
         prefs = sp
     }
 
+    @JvmStatic
     fun attach(context: Context) {
         prefs = context.getSharedPreferences(GROUP, Context.MODE_PRIVATE)
     }
 
+    @JvmStatic
     fun getSharedPreferences(): SharedPreferences? = prefs
 
+    @JvmStatic
     fun getBoolean(key: String, def: Boolean = false): Boolean {
         (hookCache[key] as? Boolean)?.let { return it }
         return runCatching { prefs?.getBoolean(key, def) ?: def }.getOrDefault(def)
     }
 
+    @JvmStatic
     fun getInt(key: String, def: Int): Int {
         (hookCache[key] as? Int)?.let { return it }
         return runCatching { prefs?.getInt(key, def) ?: def }.getOrDefault(def)
     }
 
+    @JvmStatic
     fun getString(key: String, def: String): String {
         (hookCache[key] as? String)?.let { return it }
         return runCatching { prefs?.getString(key, def) ?: def }.getOrDefault(def)
     }
 
+    @JvmStatic
     fun getStringAsInt(key: String, def: Int): Int {
         (hookCache[key] as? String)?.toIntOrNull()?.let { return it }
         return runCatching { prefs?.getString(key, null)?.toIntOrNull() ?: def }.getOrDefault(def)
     }
 
+    @JvmStatic
     fun putBoolean(key: String, value: Boolean) {
         runCatching { prefs?.edit()?.putBoolean(key, value)?.apply() }
     }
 
+    @JvmStatic
     fun putInt(key: String, value: Int) {
         runCatching { prefs?.edit()?.putInt(key, value)?.apply() }
     }
 
+    @JvmStatic
     fun putString(key: String, value: String) {
         runCatching { prefs?.edit()?.putString(key, value)?.apply() }
     }
 
+    @JvmStatic
     fun remove(key: String) {
         runCatching { prefs?.edit()?.remove(key)?.apply() }
     }

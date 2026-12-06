@@ -8,9 +8,6 @@ import android.database.Cursor;
 import android.database.MatrixCursor;
 import android.net.Uri;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
 import io.github.vastcoreos.dockbg.util.Prefs;
 
 /**
@@ -37,8 +34,7 @@ public class DockPrefsProvider extends ContentProvider {
         MATCHER.addURI(AUTHORITY, "home_layout", CODE_LAYOUT);
     }
 
-    @Nullable
-    private SharedPreferences prefs;
+        private SharedPreferences prefs;
 
     @Override
     public boolean onCreate() {
@@ -51,10 +47,9 @@ public class DockPrefsProvider extends ContentProvider {
         }
     }
 
-    @Nullable
-    @Override
-    public Cursor query(@NonNull Uri uri, @Nullable String[] projection, @Nullable String selection,
-        @Nullable String[] selectionArgs, @Nullable String sortOrder) {
+        @Override
+    public Cursor query(Uri uri, String[] projection, String selection,
+        String[] selectionArgs, String sortOrder) {
         final int code = MATCHER.match(uri);
         if (code == CODE_LAYOUT) return HomeLayoutPrefsSnapshot.cursor(prefs);
         if (code != CODE_GEOMETRY || prefs == null) return null;
@@ -80,26 +75,24 @@ public class DockPrefsProvider extends ContentProvider {
         }
     }
 
-    @Nullable
-    @Override
-    public String getType(@NonNull Uri uri) {
+        @Override
+    public String getType(Uri uri) {
         return null;
     }
 
-    @Nullable
-    @Override
-    public Uri insert(@NonNull Uri uri, @Nullable ContentValues values) {
+        @Override
+    public Uri insert(Uri uri, ContentValues values) {
         throw new UnsupportedOperationException("只读");
     }
 
     @Override
-    public int delete(@NonNull Uri uri, @Nullable String selection, @Nullable String[] selectionArgs) {
+    public int delete(Uri uri, String selection, String[] selectionArgs) {
         throw new UnsupportedOperationException("只读");
     }
 
     @Override
-    public int update(@NonNull Uri uri, @Nullable ContentValues values, @Nullable String selection,
-        @Nullable String[] selectionArgs) {
+    public int update(Uri uri, ContentValues values, String selection,
+        String[] selectionArgs) {
         throw new UnsupportedOperationException("只读");
     }
 }
