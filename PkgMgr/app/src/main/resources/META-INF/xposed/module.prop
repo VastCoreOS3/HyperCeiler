@@ -1,0 +1,6 @@
+name=包管理服务增强
+description=从 HyperCeiler 提取：禁用低 API 校验 / 持久性检查 / 验证代理 / 隔离检查，允许更新系统应用。
+minApiVersion=101
+targetApiVersion=102
+autoHotReload=false
+staticScope=false

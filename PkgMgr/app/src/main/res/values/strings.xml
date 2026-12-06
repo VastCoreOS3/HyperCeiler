@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">包管理服务增强</string>
+    <string name="settings_desc">放开系统安装器里的几项校验。全部在 system_server 里执行，改完必须重启手机才生效。</string>
+    <string name="item_low_api">禁用低 API 校验</string>
+    <string name="item_low_api_desc">允许安装 TargetSDK 低于 23 的应用</string>
+    <string name="item_persistent">禁用持久性检查</string>
+    <string name="item_persistent_desc">允许安装声明为持久性的应用</string>
+    <string name="item_verify_agent">禁用安装包验证代理</string>
+    <string name="item_verify_agent_desc">如 Play 商店的保护机制</string>
+    <string name="item_isolation">禁用隔离应用检查</string>
+    <string name="item_isolation_desc">允许第三方应用安装系统应用</string>
+    <string name="item_update_system">允许安装系统应用</string>
+    <string name="item_update_system_desc">允许在被禁用更新系统应用时安装系统应用</string>
+    <string name="usage_desc">启用开关 → 重启手机 → 生效。排查看 logcat 中 PkgMgr 前缀的日志。</string>
+</resources>
