@@ -28,7 +28,6 @@ import android.os.Handler
 import android.os.HandlerThread
 import android.os.IBinder
 import android.os.SystemClock
-import io.github.vastcoreos.dockbg.util.Log as Log
 import android.view.SurfaceControl
 import android.view.SurfaceControlViewHost
 import io.github.vastcoreos.dockbg.util.Log
@@ -102,7 +101,7 @@ internal class DockGlassClient(private val rendererBroker: DockGlassRendererBrok
     }
     private val worker by workerDelegate
     private companion object {
-        val uri: Uri = Uri.parse("content://com.sevtinge.hyperceiler.provider.sharedprefs")
+        val uri: Uri = Uri.parse("content://io.github.vastcoreos.dockbg.provider.sharedprefs")
 
         /** The settings key the unlock fly-in style lives under. */
         const val REVEAL_STYLE_KEY = "prefs_key_home_dock_unlock_style"

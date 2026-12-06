@@ -34,6 +34,17 @@ object Prefs {
     @Volatile
     private var prefs: SharedPreferences? = null
 
+    /** 与 HyperCeiler 的 hook cache 等价：进程内覆盖层，优先级高于远端快照 */
+    private val hookCache = java.util.concurrent.ConcurrentHashMap<String, Any>()
+
+    fun putHookCache(key: String, value: Any) {
+        hookCache[key] = value
+    }
+
+    fun removeHookCache(key: String) {
+        hookCache.remove(key)
+    }
+
     fun attach(sp: SharedPreferences?) {
         prefs = sp
     }
@@ -44,15 +55,39 @@ object Prefs {
 
     fun getSharedPreferences(): SharedPreferences? = prefs
 
-    fun getBoolean(key: String, def: Boolean = false): Boolean =
-        runCatching { prefs?.getBoolean(key, def) ?: def }.getOrDefault(def)
+    fun getBoolean(key: String, def: Boolean = false): Boolean {
+        (hookCache[key] as? Boolean)?.let { return it }
+        return runCatching { prefs?.getBoolean(key, def) ?: def }.getOrDefault(def)
+    }
 
-    fun getInt(key: String, def: Int): Int =
-        runCatching { prefs?.getInt(key, def) ?: def }.getOrDefault(def)
+    fun getInt(key: String, def: Int): Int {
+        (hookCache[key] as? Int)?.let { return it }
+        return runCatching { prefs?.getInt(key, def) ?: def }.getOrDefault(def)
+    }
 
-    fun getString(key: String, def: String): String =
-        runCatching { prefs?.getString(key, def) ?: def }.getOrDefault(def)
+    fun getString(key: String, def: String): String {
+        (hookCache[key] as? String)?.let { return it }
+        return runCatching { prefs?.getString(key, def) ?: def }.getOrDefault(def)
+    }
 
-    fun getStringAsInt(key: String, def: Int): Int =
-        runCatching { prefs?.getString(key, null)?.toIntOrNull() ?: def }.getOrDefault(def)
+    fun getStringAsInt(key: String, def: Int): Int {
+        (hookCache[key] as? String)?.toIntOrNull()?.let { return it }
+        return runCatching { prefs?.getString(key, null)?.toIntOrNull() ?: def }.getOrDefault(def)
+    }
+
+    fun putBoolean(key: String, value: Boolean) {
+        runCatching { prefs?.edit()?.putBoolean(key, value)?.apply() }
+    }
+
+    fun putInt(key: String, value: Int) {
+        runCatching { prefs?.edit()?.putInt(key, value)?.apply() }
+    }
+
+    fun putString(key: String, value: String) {
+        runCatching { prefs?.edit()?.putString(key, value)?.apply() }
+    }
+
+    fun remove(key: String) {
+        runCatching { prefs?.edit()?.remove(key)?.apply() }
+    }
 }
